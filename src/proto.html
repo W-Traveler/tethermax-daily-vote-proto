@@ -370,7 +370,7 @@
   function attCard(st) {
     const s = S.streak;
     let checked = 0, sub;
-    if (st === 'done') { checked = pos(s + 1); sub = L('오늘 출석 완료! 내일도 만나요', 'Checked in today! See you tomorrow'); }
+    if (st === 'done') { checked = pos(s + 1); sub = L('이번 회차 출석 완료! 다음 회차에 또 만나요', 'Checked in this round! See you next round'); }
     else if (st === 'todo') { checked = s % 7; sub = L('오늘 투표하고 출석 체크하세요', 'Make today\'s call to check in'); }
     else if (st === 'closed') { checked = 0; sub = L('투표가 마감됐어요. 다음 회차에 다시 시작해요', "Calls are closed. Start again next round"); }
     else { checked = 0; sub = brokenMsg(); }
