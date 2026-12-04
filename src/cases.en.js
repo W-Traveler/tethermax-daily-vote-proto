@@ -234,7 +234,7 @@ const CASES_EN = {
  "\"검색 결과가 없습니다.\"": "\"No results found.\"",
  "필터: 회원번호 · 예측 방향 · 판정 결과 · 기간(회차 날짜 기준). 한 회차만 보려면 시작 날짜 = 종료 날짜": "Filters: member ID · direction · result · period (by round date). For one round, set start date = end date",
  "투표 1건 1행. 결과 미확인은 결과 확인 N · 적립액 \"-\" (BO-401)": "One row per call. Unviewed results show viewed N · accrued \"-\" (BO-401)",
- "회원번호 선택 시 해당 회원으로 필터 (P1)": "Selecting a member no. filters to that member (P1)",
+ "회원번호 또는 옆 아이콘 선택 시 회원번호 복사 + 토스트": "Selecting a member no. or the icon next to it copies the member no. and shows a toast",
  "구분: 테더맥스 회원번호 / 지급 계정(UID · 지갑 주소)": "Field: Paybacks member no. / payout account (UID · wallet address)",
  "유형: 적중 보상 · 빗나감 보상 · 연속 출석 보너스 · 수령. 수령 행만 거래소 · 계정 유형 · 지급 계정(마스킹 없음) (BO-402)": "Types: correct reward · missed reward · streak bonus · payout. Only payout rows show exchange · account type · payout account (unmasked) (BO-402)",
  "수령 실패 건은 처리 결과 '실패', 적립 후 잔액은 줄지 않음": "Failed payouts show status 'Failed'; the balance does not decrease",

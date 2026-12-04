@@ -106,6 +106,8 @@ td.num,th.num{text-align:right;}
 .empty{padding:48px 12px; text-align:center; color:var(--txt3);}
 .cp{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-left:4px; vertical-align:middle; border:none; border-radius:6px; background:transparent; color:var(--txt2);}
 .cp:hover{background:var(--muted-bg); color:var(--txt);}
+.cpn{background:none; border:none; padding:0; color:inherit; font-size:inherit; cursor:copy;}
+.cpn:hover{text-decoration:underline; text-underline-offset:2px;}
 .link{background:none; border:none; padding:0; color:var(--brand-txt); font-size:inherit; text-decoration:underline; text-underline-offset:2px;}
 .foot{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; font-size:12px; color:var(--txt2);}
 .pager{display:flex; gap:5px; flex-wrap:wrap;}
@@ -259,6 +261,7 @@ function p2(n){return (n<10?'0':'')+n;}
 function dstr(d){return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate());}
 function dtstr(d){return dstr(d)+' '+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':'+p2(d.getUTCSeconds())+' (UTC)';}
 function cpBtn(m){return '<button type="button" class="cp" data-act="copy" data-m="'+m+'" aria-label="'+esc(T('copy'))+'" title="'+esc(T('copy'))+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>';}
+function cpNum(m){return '<button type="button" class="cpn" data-act="copy" data-m="'+m+'" title="'+esc(T('copy'))+'">'+m+'</button>'+cpBtn(m);}
 function copyText(v){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).catch(function(){});return;}}catch(e){}var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}t.remove();}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on');},1900);}
 
@@ -443,7 +446,7 @@ function vVotes(){
   h+=xlsBar();
   h+=table([['thNo'],['thMember'],['thRound'],['thDir'],['thRef',1],['thConfirmed'],['thResult'],['thSeen'],['thEarn',1]],rows,function(v,n){
     var seen=v.seen==null?'-':'<span class="pill '+(v.seen?'p-y':'p-n')+'">'+(v.seen?'Y':'N')+'</span>';
-    return '<tr><td>'+n+'</td><td><button type="button" class="link" data-act="member" data-m="'+v.member+'">'+v.member+'</button>'+cpBtn(v.member)+'</td><td>'+v.round+'</td><td>'+dirPill(v.dir)+'</td>'+
+    return '<tr><td>'+n+'</td><td>'+cpNum(v.member)+'</td><td>'+v.round+'</td><td>'+dirPill(v.dir)+'</td>'+
       '<td class="num">'+usdt(v.ref)+'</td><td>'+dtstr(v.conf)+'</td><td><span class="pill '+RES[v.result]+'">'+esc(T(RESK[v.result]))+'</span></td><td>'+seen+'</td>'+
       '<td class="num">'+(v.earn!=null?usdt(v.earn)+' USDT':'-')+'</td></tr>';
   });
@@ -462,7 +465,7 @@ function vLedger(){
     dates(f)+btns()+'</div></div>';
   h+=table([['thNo'],['thMember'],['thType'],['thAmount',1],['thBalance',1],['thExch'],['thAcctType'],['thAcct'],['thProc'],['thAt']],rows,function(l,n){
     var pay=l.type==='payout';
-    return '<tr><td>'+n+'</td><td>'+l.member+cpBtn(l.member)+'</td><td>'+esc(T(TYK[l.type]))+'</td>'+
+    return '<tr><td>'+n+'</td><td>'+cpNum(l.member)+'</td><td>'+esc(T(TYK[l.type]))+'</td>'+
       '<td class="num '+(pay?'minus':'plus')+'">'+(pay?'-':'+')+usdt(Math.abs(l.amount))+' USDT</td><td class="num">'+usdt(l.bal)+' USDT</td>'+
       '<td>'+(pay?esc(l.exch):'-')+'</td><td>'+(pay?'<span class="pill '+(l.atype==='DEX'?'p-dex':'p-cex')+'">'+l.atype+'</span>':'-')+'</td>'+
       '<td class="mono">'+(pay?esc(l.acct):'-')+'</td><td><span class="pill '+(l.ok?'p-y':'p-n')+'">'+esc(T(l.ok?'ok':'fail'))+'</span></td><td>'+dtstr(l.at)+'</td></tr>';
@@ -477,7 +480,7 @@ function vSanctions(){
     '<div class="filters"><div class="frow">'+sel('f-state',T('fStatus'),[['',T('all')],['active',T('stActive')],['released',T('stReleased')]],f.state)+kw(f)+btns()+'</div></div>';
   h+=table([['thNo'],['thMember'],['thReason'],['thFromAt'],['thToAt'],['thRegBy'],['thState'],['thRelAt'],['thRelBy'],['thRelReason'],['thManage']],rows,function(s,n){
     var act=s.state==='active';
-    return '<tr><td>'+n+'</td><td>'+s.member+cpBtn(s.member)+'</td><td style="white-space:normal;min-width:200px">'+esc(s.reason)+'</td>'+
+    return '<tr><td>'+n+'</td><td>'+cpNum(s.member)+'</td><td style="white-space:normal;min-width:200px">'+esc(s.reason)+'</td>'+
       '<td>'+dtstr(s.from)+'</td><td>'+(s.to&&s.to.getUTCFullYear()<9999?dtstr(s.to):esc(T('forever')))+'</td><td>'+esc(s.by)+'</td>'+
       '<td><span class="pill '+(act?'p-n':'p-wait')+'">'+esc(T(act?'stActive':'stReleased'))+'</span></td>'+
       '<td>'+(s.relAt?dtstr(s.relAt):'-')+'</td><td>'+(s.relBy?esc(s.relBy==='@system'?T('sysUser'):s.relBy):'-')+'</td>'+
@@ -609,7 +612,6 @@ document.getElementById('main').addEventListener('click',function(e){
   if(a==='search'){readFilters();S.page[S.view]=1;S.empty=false;renderMain();}
   else if(a==='reset'){S.f[S.view]=defFilter(S.view);S.page[S.view]=1;S.empty=false;renderMain();}
   else if(a==='copy'){copyText(b.dataset.m);toast(T('tCopied'));}
-  else if(a==='member'){S.f.votes.kw=b.dataset.m;S.page.votes=1;renderMain();}
   else if(a==='excel') toast(T('tExcel'));
   else if(a==='openReg') openReg();
   else if(a==='openRel') openRel(+b.dataset.idx);
