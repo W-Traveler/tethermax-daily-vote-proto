@@ -421,8 +421,8 @@
           <div class="mt-5 flex items-end justify-center gap-5">${arrow('down', 46)}${coin(72)}${arrow('up', 46)}</div>
         </section>
         <div class="mt-5 rounded-[24px] border border-brand bg-white px-4 py-4 flex items-center justify-between shadow-[0_12px_28px_-16px_rgba(31,67,192,.25)]" data-k="price">
-          <div class="flex items-center gap-3"><img src="assets/symbol/Bitcoin.svg.webp" alt="" class="w-10 h-10 rounded-full"><div><p class="text-[13px] md:text-[15px] font-bold">Bitcoin (BTC)</p><p class="text-[11px] md:text-[12px] text-mute">USDT</p></div></div>
-          <div class="text-right"><p class="font-bold">${usdt(S.price, 'text-[17px] md:text-[20px]')}</p><p class="text-[11px] md:text-[12px] text-mute">${L('현재 BTC 가격', 'Current BTC price')}</p></div>
+          <div class="flex items-center gap-3"><img src="assets/symbol/Bitcoin.svg.webp" alt="" class="w-10 h-10 rounded-full"><div><p class="text-[13px] md:text-[15px] font-bold">BTCUSDT</p><p class="text-[11px] md:text-[12px] text-mute">${L('현재가', 'Current price')}</p></div></div>
+          <p class="font-bold text-right">${usdt(S.price, 'text-[17px] md:text-[20px]')}</p>
         </div>
         ${S.r0 ? '' : `<div class="card mt-2.5 px-4 py-3" data-k="ratio"><p class="text-[12px] md:text-[14px] text-mute">${L('지난 회차 참여자 선택', "Last round's picks")}</p>
           <div class="mt-1 flex justify-between text-[13px] md:text-[15px] font-bold"><span class="text-up">${L('상승', 'Up')} ${rt[0]}%</span><span class="text-down">${L('하락', 'Down')} ${rt[1]}%</span></div>
