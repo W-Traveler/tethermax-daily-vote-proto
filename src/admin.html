@@ -478,7 +478,7 @@ function vSanctions(){
   h+=table([['thNo'],['thMember'],['thReason'],['thFromAt'],['thToAt'],['thRegBy'],['thState'],['thRelAt'],['thRelBy'],['thRelReason'],['thManage']],rows,function(s,n){
     var act=s.state==='active';
     return '<tr><td>'+n+'</td><td>'+s.member+cpBtn(s.member)+'</td><td style="white-space:normal;min-width:200px">'+esc(s.reason)+'</td>'+
-      '<td>'+dtstr(s.from)+'</td><td>'+(s.to?dtstr(s.to):esc(T('forever')))+'</td><td>'+esc(s.by)+'</td>'+
+      '<td>'+dtstr(s.from)+'</td><td>'+(s.to&&s.to.getUTCFullYear()<9999?dtstr(s.to):esc(T('forever')))+'</td><td>'+esc(s.by)+'</td>'+
       '<td><span class="pill '+(act?'p-n':'p-wait')+'">'+esc(T(act?'stActive':'stReleased'))+'</span></td>'+
       '<td>'+(s.relAt?dtstr(s.relAt):'-')+'</td><td>'+(s.relBy?esc(s.relBy==='@system'?T('sysUser'):s.relBy):'-')+'</td>'+
       '<td style="white-space:normal;min-width:140px">'+(s.relReason?esc(s.relReason==='@expired'?T('relExpired'):s.relReason):'-')+'</td>'+
@@ -548,7 +548,8 @@ function openReg(){
     '<div class="field"><label for="m-reason">'+esc(T('mReason'))+' <span id="m-cnt" style="color:var(--txt3);font-weight:500">0 / 200</span></label><textarea id="m-reason" rows="3" maxlength="200" placeholder="'+esc(T('mReasonPh'))+'"></textarea><span class="err" id="e-reason"></span></div>'+
     '<div class="mbtns"><button type="button" class="btn ghost lg" data-x="cancel">'+esc(T('cancel'))+'</button><button type="button" class="btn lg" data-x="ok">'+esc(T('sRegister'))+'</button></div>',true);
   var fr=ov.querySelector('#m-forever'),un=ov.querySelector('#m-until'),rs=ov.querySelector('#m-reason');
-  fr.onchange=function(){un.disabled=fr.checked;};
+  fr.onchange=function(){un.value=fr.checked?'9999-12-31':'';};
+  un.onchange=function(){if(fr.checked&&un.value!=='9999-12-31') fr.checked=false;if(un.value==='9999-12-31') fr.checked=true;};
   rs.oninput=function(){ov.querySelector('#m-cnt').textContent=rs.value.length+' / 200';};
   ov.addEventListener('click',function(e){
     var x=e.target.closest('[data-x]');if(!x) return;
@@ -557,10 +558,10 @@ function openReg(){
     ['member','until','reason'].forEach(function(k){ov.querySelector('#e-'+k).textContent='';});
     if(MEMBERS.indexOf(m)<0){ov.querySelector('#e-member').textContent=T('eMember');ok=false;}
     else if(S.sanctions.some(function(s){return s.member===m&&s.state==='active';})){ov.querySelector('#e-member').textContent=T('eDup');ok=false;}
-    if(!fr.checked&&!un.value){ov.querySelector('#e-until').textContent=T('eUntil');ok=false;}
+    if(!un.value){ov.querySelector('#e-until').textContent=T('eUntil');ok=false;}
     if(!rs.value.trim()){ov.querySelector('#e-reason').textContent=T('eReason');ok=false;}
     if(!ok) return;
-    var rec={member:m,reason:rs.value.trim(),from:new Date(NOW.getTime()),to:fr.checked?null:new Date(un.value+'T23:59:59Z'),by:'admin01',state:'active'};
+    var rec={member:m,reason:rs.value.trim(),from:new Date(NOW.getTime()),to:new Date(un.value+'T23:59:59Z'),by:'admin01',state:'active'};
     msg(T('cfSanction'),[{label:T('cancel'),on:openRegKeep(rec)},{label:T('confirm'),kind:'primary',on:function(){S.sanctions.push(rec);S.page.sanctions=1;renderMain();toast(T('tRegistered'));}}]);
   });
 }
