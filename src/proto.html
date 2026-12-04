@@ -178,7 +178,7 @@
     'Apple is not a sponsor or involved in the activity in any manner.',
     L('본 이벤트는 당사의 재량에 따라 사전 안내 없이 종료될 수 있습니다.', 'This event may end at our discretion without prior notice.'),
     L('본 이벤트의 세부 사항은 당사 또는 파트너의 사정에 따라 사전 안내 없이 변경될 수 있습니다.', "Details of this event may change without prior notice due to our or our partners' circumstances."),
-    L('본 이벤트는 TetherMax 회원만 TetherMax 앱에서 참여할 수 있습니다.', 'This event is open only to TetherMax members in the TetherMax app.'),
+    L('본 이벤트는 TetherMax 회원만 TetherMax 앱에서 참여할 수 있습니다.', 'This event is open only to Paybacks members in the Paybacks app.'),
     L('투표는 회차당 1회만 할 수 있으며, 확정한 뒤에는 바꿀 수 없습니다.', "You can make one call per round, and it can't be changed after you lock it in."),
     L('매일 09:00~10:00(UTC)에는 투표할 수 없습니다.', "Calls can't be made from 09:00 to 10:00 (UTC) every day."),
     L('판정가는 결과 발표 시각(10:00 UTC)의 BTC 가격이며, 판정가가 기준가 이상이면 상승으로 판정합니다.', "The final price is the BTC price at result time (10:00 UTC); if it's at or above the entry price, the result is Up."),
@@ -221,7 +221,7 @@
         ${coin(72)}
         <div><h1 class="text-[19px] font-bold leading-[26px] tracking-[-0.6px]">${L('비트코인이 오를지<br>내릴지 맞혀보세요', 'Call bitcoin:<br>up or down?')}</h1>
           <div class="mt-2">${chip(L('마감까지', 'Closes in'), left, left < HOUR ? 'amber' : 'green')}</div>
-          <p class="mt-1 text-[11px] text-mute">${L('결과는 마감 1시간 뒤에 발표돼요', 'Results are announced 1 hour after close')}</p></div>
+          <p class="mt-1 text-[11px] text-mute">${L('결과는 마감 1시간 뒤에 발표돼요', 'Pick a direction and check your result to earn rewards, even if you miss. Results are announced 1 hour after close.')}</p></div>
       </section>
       <div class="mt-6">${btcCard()}</div>
       <div class="mx-[17px] mt-4 grid grid-cols-2 gap-[10px]">${tile('up')}${tile('down')}</div>
@@ -416,7 +416,7 @@
       </header>
       <main class="mx-auto max-w-[400px] px-5 md:px-0">
         <section class="pt-6 md:pt-12 text-center" data-k="intro">
-          <h1 class="text-[22px] md:text-[26px] font-bold tracking-[-0.4px]">${L('비트코인 방향 맞추기', "Bitcoin Direction Call")}</h1>
+          <h1 class="text-[22px] md:text-[26px] font-bold tracking-[-0.4px]">${L('비트코인 방향 맞추기', "Bitcoin Up or Down")}</h1>
           <p class="mt-2 text-[13px] md:text-[15px] leading-[1.6] text-mute">${L('매일 비트코인이 오를지 내릴지 고르고,<br>결과만 확인해도 적립금을 받을 수 있어요', 'Pick whether bitcoin goes up or down every day,<br>and just check the result to earn rewards')}</p>
           <div class="mt-5 flex items-end justify-center gap-5">${arrow('down', 46)}${coin(72)}${arrow('up', 46)}</div>
         </section>
@@ -427,7 +427,7 @@
         ${S.r0 ? '' : `<div class="card mt-2.5 px-4 py-3" data-k="ratio"><p class="text-[12px] md:text-[14px] text-mute">${L('지난 회차 참여자 선택', "Last round's picks")}</p>
           <div class="mt-1 flex justify-between text-[13px] md:text-[15px] font-bold"><span class="text-up">${L('상승', 'Up')} ${rt[0]}%</span><span class="text-down">${L('하락', 'Down')} ${rt[1]}%</span></div>
           <div class="mt-1.5 flex gap-1"><span class="h-1.5 rounded bg-up-bar" style="width:${rt[0]}%"></span><span class="h-1.5 rounded bg-down-bar" style="width:${rt[1]}%"></span></div></div>`}
-        <p class="mt-6 text-center text-[13px] md:text-[15px] font-bold">${L('참여하려면 TetherMax 앱을 다운로드하세요.', 'Download the TetherMax app to join.')}</p>
+        <p class="mt-6 text-center text-[13px] md:text-[15px] font-bold">${L('참여하려면 TetherMax 앱을 다운로드하세요.', 'Download the Paybacks app to join.')}</p>
         <div class="hidden md:flex justify-center mt-3"><span class="p-[11px] rounded-[14px] border border-line bg-white" data-k="qr">${qr()}</span></div>
         <div class="mt-6 text-center" data-k="count"><p class="text-[12px] md:text-[14px] text-mute">${open ? L('오늘 투표가 마감되기까지 남은 시간입니다.', "Time left until today's call closes.") : L('결과 발표까지 남은 시간입니다.', 'Time left until the result is announced.')}</p>
           <div class="mt-2 flex justify-center gap-2">${box(h, L('시', 'hr'))}${box(m, L('분', 'min'))}${box(s, L('초', 'sec'))}</div></div>
@@ -606,7 +606,7 @@
   let resRetry = null;
   function updatePopup() {
     popup(`<div class="text-center">${circleArt('smartphone', '#EAF0FF', '#2F5BEA', 64)}<h2 class="mt-3 text-[18px] font-bold">${L('앱을 업데이트해 주세요', 'Please update the app')}</h2>
-      <p class="mt-1.5 text-[13px] leading-[1.6] text-mute">${L('비트코인 방향 맞추기에 참여하려면 최신 버전의 TetherMax 앱이 필요해요.', "You need the latest TetherMax app to join Bitcoin Direction Call.")}</p></div>${okBtn('store', L('업데이트하기', 'Update'))}`, 'e09', true);
+      <p class="mt-1.5 text-[13px] leading-[1.6] text-mute">${L('비트코인 방향 맞추기에 참여하려면 최신 버전의 TetherMax 앱이 필요해요.', "You need the latest Paybacks app to join Bitcoin Up or Down.")}</p></div>${okBtn('store', L('업데이트하기', 'Update'))}`, 'e09', true);
   }
 
   // 6 계정 선택 바텀시트 · 7 수령 결과
@@ -674,7 +674,7 @@
     if (window.devLog) window.devLog('result', EN ? `Signed up — ${why}` : `알림 신청 완료 — ${why}`);
   }
   const preview = (small) => `<div class="relative ${small ? 'h-[86px]' : 'h-[100px]'} w-full" data-k="preview"><span class="absolute left-[8%] right-[8%] top-4 bottom-0 rounded-[18px] bg-[#E5E7EB]"></span><span class="absolute left-[4%] right-[4%] top-2 bottom-2 rounded-[18px] bg-[#D1D5DB]"></span>
-    <div class="absolute inset-x-0 top-0 rounded-[18px] bg-[#F3F4F6] p-3.5 flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center shrink-0">${icon('bell', 'w-6 h-6')}</span><span class="min-w-0 text-left"><span class="block text-[11px] text-mute">${L('TetherMax · 지금', 'TetherMax · now')}</span><b class="block text-[14px] truncate">${L('(광고) 투표 결과가 나왔어요', '(Ad) Your call result is out')}</b><span class="block text-[12.5px] text-[#374151] truncate">${L('적립금을 받고 연속 출석을 이어가세요', 'Get your rewards and keep your streak going')}</span></span></div></div>`;
+    <div class="absolute inset-x-0 top-0 rounded-[18px] bg-[#F3F4F6] p-3.5 flex items-center gap-3"><span class="w-11 h-11 rounded-xl bg-brand text-white grid place-items-center shrink-0">${icon('bell', 'w-6 h-6')}</span><span class="min-w-0 text-left"><span class="block text-[11px] text-mute">${L('TetherMax · 지금', 'Paybacks · now')}</span><b class="block text-[14px] truncate">${L('(광고) 투표 결과가 나왔어요', '(Ad) Your call result is out')}</b><span class="block text-[12.5px] text-[#374151] truncate">${L('적립금을 받고 연속 출석을 이어가세요', 'Get your rewards and keep your streak going')}</span></span></div></div>`;
   function consentSheet() {
     const rows = [['svc', L('[필수] 서비스 알림 수신 동의', '[Required] Consent to receive service notifications')], ['mkt', L('[필수] 마케팅 정보 수신 동의', '[Required] Consent to receive marketing information')], ['ad', L('[필수] 광고성 정보 앱 푸시 수신 동의', '[Required] Consent to receive advertising app push')]];
     const allOn = rows.every(([k]) => consent[k]);
@@ -690,18 +690,18 @@
   }
   // BS-01 동의 항목 상세 팝업 (초안 · 법무 검토 후 확정). [확인] → 수신 동의 바텀시트로 복귀 (체크 상태 유지)
   const CONSENT_DETAIL = () => ({
-    svc: [L('서비스 알림 수신 동의', 'Consent to receive service notifications'), L('테더맥스는 서비스 이용에 필요한 안내를 앱 푸시로 보냅니다.', 'TetherMax sends app push notifications needed to use the service.'), [
+    svc: [L('서비스 알림 수신 동의', 'Consent to receive service notifications'), L('테더맥스는 서비스 이용에 필요한 안내를 앱 푸시로 보냅니다.', 'Paybacks sends app push notifications needed to use the service.'), [
       L('보내는 내용: 투표 결과 발표, 적립금 적립 · 수령 처리 결과 등 서비스 이용 안내', 'Content: call results, rewards accrual and receipt results, and other service notices'),
       L('동의하지 않으면 투표 결과 알림을 받을 수 없습니다. 투표 참여와 적립금 수령은 그대로 이용할 수 있습니다.', "If you don't agree, you won't receive call result notifications. You can still make calls and receive rewards."),
       L('동의는 알림 설정 > 필수 알림에서 언제든 철회할 수 있습니다.', 'You can withdraw consent anytime in Notification Settings > Essential Notifications.')]],
-    mkt: [L('마케팅 정보 수신 동의', 'Consent to receive marketing information'), L('테더맥스는 아래와 같이 개인정보를 마케팅 목적으로 이용합니다.', 'TetherMax uses your personal information for marketing as follows.'), [
+    mkt: [L('마케팅 정보 수신 동의', 'Consent to receive marketing information'), L('테더맥스는 아래와 같이 개인정보를 마케팅 목적으로 이용합니다.', 'Paybacks uses your personal information for marketing as follows.'), [
       L('이용 목적: 이벤트 · 혜택 정보 안내', 'Purpose: event and benefit information'),
       L('이용 항목: {확인 필요: 예) 회원번호, 앱 푸시 토큰, 서비스 이용 기록}', 'Items: {TBD: e.g., member ID, app push token, service usage history}'),
       L('보유 · 이용 기간: 동의 철회 또는 회원 탈퇴 시까지 (가안)', 'Retention: until you withdraw consent or delete your account (draft)'),
       L('동의를 거부할 권리가 있습니다. 거부하면 투표 결과 알림을 받을 수 없으며 그 밖의 서비스 이용에는 제한이 없습니다.', "You have the right to refuse. If you refuse, you won't receive call result notifications. Other services are not affected."),
       L('동의는 알림 설정 > 마케팅 정보 수신 동의에서 언제든 철회할 수 있습니다.', 'You can withdraw consent anytime in Notification Settings > Consent to Receive Marketing Information.')]],
     ad: [L('광고성 정보 앱 푸시 수신 동의', 'Consent to receive advertising app push'), '', [
-      L('전송자: 테더맥스', 'Sender: TetherMax'),
+      L('전송자: 테더맥스', 'Sender: Paybacks'),
       L('전송 방법: 앱 푸시', 'Method: App push'),
       L('전송 내용: 투표 결과 알림, 적립금 · 이벤트 안내 등 광고성 정보', 'Content: call result notifications, rewards and event information, and other advertising information'),
       L('동의를 거부할 수 있으며, 거부하면 투표 결과 알림을 받을 수 없습니다.', "You can refuse. If you refuse, you won't receive call result notifications."),
@@ -717,7 +717,7 @@
   function marketingDetail() {
     const p = new Date(nowMs()).toISOString().replace('T', ' ').slice(0, 19).replace(/-/g, '.');
     popup(`<h2 class="text-[18px] font-bold text-center">${L('마케팅 수신 동의 상세', 'Marketing consent details')}</h2>
-      <ul class="mt-4 rounded-2xl bg-sunk px-4 py-3.5 space-y-1.5 text-[12.5px] text-body leading-[1.6]" data-k="mktInfo"><li>${L('• 전송자 : 테더맥스', '• Sender: TetherMax')}</li><li>${L(`• 수신일시 : ${p} UTC`, `• Received at: ${p} UTC`)}</li><li>${L('• 처리 내용 : 마케팅 정보 수신 알림 동의', '• Action: consent to marketing information notifications')}</li><li>${L('• 마케팅 정보 수신 약관', '• Marketing information terms')}</li></ul>
+      <ul class="mt-4 rounded-2xl bg-sunk px-4 py-3.5 space-y-1.5 text-[12.5px] text-body leading-[1.6]" data-k="mktInfo"><li>${L('• 전송자 : 테더맥스', '• Sender: Paybacks')}</li><li>${L(`• 수신일시 : ${p} UTC`, `• Received at: ${p} UTC`)}</li><li>${L('• 처리 내용 : 마케팅 정보 수신 알림 동의', '• Action: consent to marketing information notifications')}</li><li>${L('• 마케팅 정보 수신 약관', '• Marketing information terms')}</li></ul>
       <p class="mt-3 text-[11px] text-faint text-center">${L('문구는 법무 확인 후 확정', 'Copy pending legal review')}</p>${okBtn('mktOk')}`, 'mkt', true);
   }
   function deviceGuide() {
@@ -730,7 +730,7 @@
     layer.innerHTML = `<div class="fixed inset-0 z-[60] grid place-items-center p-6"><div class="absolute inset-0 bg-black/30"></div>
       <span class="absolute top-3 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-white bg-[#7C3AED] px-2 py-1 rounded-full">${L('시뮬레이션 · OS 알림 허용 창', 'Simulation · OS permission prompt')}</span>
       <div role="dialog" aria-modal="true" data-k="osDialog" class="relative w-[270px] rounded-[14px] bg-[#F2F2F2] text-center overflow-hidden" style="font-family:-apple-system,system-ui,sans-serif">
-        <p class="px-4 pt-5 text-[16px] font-semibold leading-snug">${L('‘TetherMax’에서 알림을 보내고자 합니다.', '“TetherMax” Would Like to Send You Notifications')}</p>
+        <p class="px-4 pt-5 text-[16px] font-semibold leading-snug">${L('‘TetherMax’에서 알림을 보내고자 합니다.', '“Paybacks” Would Like to Send You Notifications')}</p>
         <p class="px-4 pt-1.5 pb-4 text-[12.5px] text-black/80 leading-snug">${L('알림에는 경고, 사운드 및 아이콘 배지가 포함될 수 있습니다.', 'Notifications may include alerts, sounds, and icon badges.')}</p>
         <div class="grid grid-cols-2 border-t border-black/15"><button type="button" data-act="osNo" class="h-11 text-[16px] text-[#0A84FF] border-r border-black/15">${L('허용 안 함', "Don't Allow")}</button><button type="button" data-act="osYes" class="h-11 text-[16px] font-semibold text-[#0A84FF]">${L('허용', 'Allow')}</button></div>
       </div></div>`;
@@ -741,10 +741,10 @@
     closeOv();
     layer.innerHTML = `<div class="fixed inset-0 z-[60] bg-[#F2F2F7] p-5"><span class="absolute top-3 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-white bg-[#7C3AED] px-2 py-1 rounded-full">${L('시뮬레이션 · 기기 설정 앱', 'Simulation · device Settings')}</span>
       <div role="dialog" aria-modal="true" data-k="settings" class="max-w-[360px] mx-auto mt-12" style="font-family:-apple-system,system-ui,sans-serif">
-        <p class="text-[13px] text-[#6D6D72]">${L('설정 › TetherMax', 'Settings › TetherMax')}</p><p class="mt-1 text-[28px] font-bold">${L('알림', 'Notifications')}</p>
+        <p class="text-[13px] text-[#6D6D72]">${L('설정 › TetherMax', 'Settings › Paybacks')}</p><p class="mt-1 text-[28px] font-bold">${L('알림', 'Notifications')}</p>
         <label class="mt-4 flex items-center justify-between rounded-xl bg-white px-4 h-12 text-[16px]">${L('알림 허용', 'Allow Notifications')}<input type="checkbox" data-act="setNd" class="w-5 h-5 accent-[#34C759]" ${S.nd === 'on' ? 'checked' : ''}></label>
         <p class="mt-2 text-[12px] text-[#6D6D72]">${L('고객이 직접 알림을 켭니다', 'The user turns notifications on')}</p>
-        <button type="button" data-act="backApp" class="mt-6 w-full h-12 rounded-xl bg-white text-[16px] font-semibold text-[#0A84FF]">${L('‹ TetherMax로 돌아가기', '‹ Back to TetherMax')}</button>
+        <button type="button" data-act="backApp" class="mt-6 w-full h-12 rounded-xl bg-white text-[16px] font-semibold text-[#0A84FF]">${L('‹ TetherMax로 돌아가기', '‹ Back to Paybacks')}</button>
       </div></div>`;
   }
   // 결과 대기 화면이 다시 보이면(백그라운드 복귀 · 앱 재실행) 기기 알림을 다시 확인한다
@@ -791,7 +791,7 @@
     if (a === 'reAcc') { const first = ['0-0', '1-0', '2-0', '2-1'].find((k) => !dead.has(k)); sel = first; openAcc(); return; }
     if (a === 'paidOk') { closeOv(); render(); return; }
     if (a === 'link') { closeOv(); outside(L('계정 연동 화면으로 이동', 'Goes to account linking')); return; }
-    if (a === 'appdl') { outside(L('앱이 설치돼 있으면 앱의 비트코인 방향 맞추기 화면, 없으면 OS별 스토어(App Store / Google Play)로 이동', 'Opens Bitcoin Direction Call in the app if installed, otherwise the OS store (App Store / Google Play)')); return; }
+    if (a === 'appdl') { outside(L('앱이 설치돼 있으면 앱의 비트코인 방향 맞추기 화면, 없으면 OS별 스토어(App Store / Google Play)로 이동', 'Opens Bitcoin Up or Down in the app if installed, otherwise the OS store (App Store / Google Play)')); return; }
     if (a === 'store') { outside(L('OS별 스토어로 이동 (iOS App Store / Google Play)', 'Goes to the OS store (App Store / Google Play)')); return; }
     if (a === 'chat') { outside(L('실시간 상담 열기', 'Opens live chat')); return; }
     if (a === 'notiOn') { notiOn(); return; }

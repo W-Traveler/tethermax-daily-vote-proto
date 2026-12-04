@@ -218,17 +218,17 @@ ko:{brand:'비트코인 방향 맞추기 백오피스',uiLang:'화면 언어',ca
  confirm:'확인',cancel:'취소',next:'다음',
  msgSession:'세션이 만료되었습니다. 다시 로그인해 주세요.',relogin:'다시 로그인',msgNoAccess:'이 화면에 접근할 권한이 없습니다.\n관리자에게 문의해 주세요.',msgNoSave:'저장 권한이 없어 저장할 수 없습니다.',
  tRegistered:'제재를 등록했습니다.',excel:'엑셀 다운로드',tExcel:'엑셀 다운로드를 요청했습니다. (프로토타입: 파일은 만들지 않음)',tReleased:'제재를 해제했습니다.'},
-en:{brand:'Bitcoin Direction Call Back Office',uiLang:'Language',caseLabel:'Exceptions',
+en:{brand:'Bitcoin Up or Down Back Office',uiLang:'Language',caseLabel:'Exceptions',
  cSession:'Session expired',cNoAccess:'No access',cNoSave:'No save permission',cEmpty:'No results',
  sSearch:'Search',gLanding:'Pre-login landing',gMember:'Members',gUid:'UID',gPayback:'Cashback',gExch:'Exchanges',gEvent:'Events',gNotice:'Notices',gSeo:'SEO',
  sReward:'Event reward payout',sRank:'My cashback ranking',sRecall:'Event reward recall',sBtc:'Bitcoin price guess',sBanner:'Home benefit banner',sCoin:'Coin draw',sQuiz:'Quiz event',
  menuName:'Bitcoin direction call',prefix:'Bitcoin direction call - ',vRounds:'Round results',vVotes:'Calls',vLedger:'Rewards & payouts',vSanctions:'Restrictions',vNotes:'Notes',
  fStart:'Start date',fEnd:'End date',fStatus:'Status',fKind:'Field',fKeyword:'Enter a value.',fRound:'Round',fDir:'Direction',fResult:'Result',fType:'Type',fProc:'Status',
- all:'All',reset:'Reset',search:'Search',memberNo:'TetherMax member no.',payAcct:'Payout account',
+ all:'All',reset:'Reset',search:'Search',memberNo:'Paybacks member no.',payAcct:'Payout account',
  stLive:'Open',stClosed:'Closed',stDone:'Judged',stFail:'Judging failed',
  up:'Up',down:'Down',hit:'Correct',miss:'Missed',wait:'Pending',
  thNo:'No.',thRound:'Round',thStatus:'Status',thPart:'Participants',thUp:'Up',thDown:'Down',thJudge:'Final price',thResult:'Result',thHitMiss:'Correct / Missed',thViewed:'Result viewed',thSum:'Total accrued',thManage:'Manage',
- thMember:'TetherMax member no.',thDir:'Direction',thRef:'Entry price',thConfirmed:'Confirmed at',thSeen:'Viewed',thEarn:'Accrued',
+ thMember:'Paybacks member no.',thDir:'Direction',thRef:'Entry price',thConfirmed:'Confirmed at',thSeen:'Viewed',thEarn:'Accrued',
  thType:'Type',thAmount:'Amount',thBalance:'Balance after',thExch:'Exchange',thAcctType:'Account type',thAcct:'Payout account',thProc:'Status',thAt:'Time',
  tHit:'Correct reward',tMiss:'Missed reward',tBonus:'Streak bonus',tPayout:'Payout',ok:'Success',fail:'Failed',
  totalOf:'Showing {a} to {b} of {n} entries',noResult:'No results found.',
@@ -239,7 +239,7 @@ en:{brand:'Bitcoin Direction Call Back Office',uiLang:'Language',caseLabel:'Exce
  sRegister:'Add restriction',thReason:'Reason',thFromAt:'Start',thToAt:'End',thRegBy:'Added by',thState:'Status',thRelAt:'Released at',thRelBy:'Released by',thRelReason:'Release reason',sysUser:'System',relExpired:'Period ended',
  mRegHint:'Restricted members cannot make calls or receive rewards. Accrued rewards are kept.',
  stActive:'Restricted',stReleased:'Released',release:'Release',forever:'No end date',
- mMemberPh:'Enter the TetherMax member no.',mRegTitle:'Add restriction',mMember:'TetherMax member no.',mPeriod:'Period',mUntil:'End date',mForever:'No end date',mReason:'Reason',mReasonPh:'Enter the reason.',
+ mMemberPh:'Enter the Paybacks member no.',mRegTitle:'Add restriction',mMember:'Paybacks member no.',mPeriod:'Period',mUntil:'End date',mForever:'No end date',mReason:'Reason',mReasonPh:'Enter the reason.',
  mRelTitle:'Release restriction',mRelReason:'Reason for release',mRelPh:'Enter the reason for release.',
  eMember:'No results found.',eDup:'This member is already restricted.',eReason:'Enter a reason.',eUntil:'Select an end date.',
  cfSanction:'Restrict calls and payouts for this member?',cfRelease:'Release this restriction?',
@@ -331,7 +331,7 @@ S.sanctions=[
 
 /* 유의사항 (언어별, 저장본) — 초기 문구는 FE REQ-905 */
 var NOTES_KO=['Apple is not a sponsor or involved in the activity in any manner.','본 이벤트는 당사의 재량에 따라 사전 안내 없이 종료될 수 있습니다.','본 이벤트의 세부 사항은 당사 또는 파트너의 사정에 따라 사전 안내 없이 변경될 수 있습니다.','본 이벤트는 TetherMax 회원만 TetherMax 앱에서 참여할 수 있습니다.','투표는 회차당 1회만 할 수 있으며, 확정한 뒤에는 바꿀 수 없습니다.','매일 09:00~10:00(UTC)에는 투표할 수 없습니다.','판정가는 결과 발표 시각(10:00 UTC)의 BTC 가격이며, 판정가가 기준가 이상이면 상승으로 판정합니다.','이 페이지에 표시된 현재 BTC 가격은 실제 가격과 다를 수 있습니다.','보상은 이벤트 리워드로 적립금에 쌓이며, 1 USDT 단위로 연동한 거래소 계정에 지급됩니다.','이벤트 리워드는 받은 거래 수수료 페이백이 같은 금액 이상일 때 출금할 수 있습니다.','리워드 수령 시 잘못 선택한 계정에 대한 책임은 참여자에게 있습니다.','비정상적인 방법으로 이벤트에 참여한 사용자는 사전 안내 없이 이벤트 참여와 적립금 수령이 제한될 수 있습니다.'];
-var NOTES_EN=['Apple is not a sponsor or involved in the activity in any manner.','This event may end at our discretion without prior notice.','Details of this event may change without prior notice depending on our or our partners\' circumstances.','This event is open only to TetherMax members in the TetherMax app.','You can make one call per round, and it can\'t be changed after you lock it in.','Calls can\'t be made from 09:00 to 10:00 (UTC) every day.','The final price is the BTC price at the result time (10:00 UTC). If it is at or above the entry price, the result is Up.','The current BTC price shown on this page may differ from the actual price.','Rewards are added to your balance as Event Rewards and paid to your linked exchange account in 1 USDT units.','Event Rewards can be withdrawn once your trading fee cashback is at least the same amount.','Participants are responsible if they choose the wrong account when receiving rewards.','Users who take part in an abnormal way may have their participation and reward payouts restricted without prior notice.'];
+var NOTES_EN=['Apple is not a sponsor or involved in the activity in any manner.','This event may end at our discretion without prior notice.','Details of this event may change without prior notice depending on our or our partners\' circumstances.','This event is open only to Paybacks members in the Paybacks app.','You can make one call per round, and it can\'t be changed after you lock it in.','Calls can\'t be made from 09:00 to 10:00 (UTC) every day.','The final price is the BTC price at the result time (10:00 UTC). If it is at or above the entry price, the result is Up.','The current BTC price shown on this page may differ from the actual price.','Rewards are added to your balance as Event Rewards and paid to your linked exchange account in 1 USDT units.','Event Rewards can be withdrawn once your trading fee cashback is at least the same amount.','Participants are responsible if they choose the wrong account when receiving rewards.','Users who take part in an abnormal way may have their participation and reward payouts restricted without prior notice.'];
 S.notes={ko:NOTES_KO.join('\n'),en:NOTES_EN.join('\n'),by:'admin01',at:new Date(Date.UTC(2026,9,27,5,40,2))};
 S.nDraft=null; S.nErr={};   // nDraft: 편집 중 {ko,en} (저장 전). 한 줄 = 항목 1개. 화면 언어 한국어 = 국문, 그 외 = 영문
 
